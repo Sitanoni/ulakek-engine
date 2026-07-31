@@ -9,8 +9,8 @@
 <meta name="theme-color" id="meta-theme-color" content="#0d1424">
 <title>Ulalek</title>
 
-<!-- PWA Manifest -->
-<link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22Ulalek%22%2C%22short_name%22%3A%22Ulalek%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23080b12%22%2C%22theme_color%22%3A%22%230d1424%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22icon.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+<!-- PWA Manifest explicitly set to FULLSCREEN to remove the top Android status bar -->
+<link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22Ulalek%22%2C%22short_name%22%3A%22Ulalek%22%2C%22display%22%3A%22fullscreen%22%2C%22background_color%22%3A%22%23080b12%22%2C%22theme_color%22%3A%22%230d1424%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22icon.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
 
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@700;800&display=swap');
@@ -156,13 +156,17 @@
 
   /* Glass Swipe Overlay */
   .swipe-tut {
-    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
     transition: opacity 0.4s ease; pointer-events: none;
   }
   .swipe-anim-container { display: flex; align-items: center; gap: 16px; color: var(--accent); animation: swipeDrift 1.8s infinite cubic-bezier(0.4, 0, 0.2, 1); }
   @keyframes swipeDrift { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-24px); } 75% { transform: translateX(24px); } }
   .tut-text { color: #fff; font-weight: 800; font-family: 'Outfit'; font-size: 1.5rem; letter-spacing: 0.12em; text-shadow: 0 0 24px rgba(255,255,255,0.4); }
+  
+  .tut-check-container { pointer-events: auto; background: rgba(0,0,0,0.5); padding: 12px 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .tut-check-container span { color: #94a3b8; font-size: 0.95rem; font-family: 'Inter', sans-serif; font-weight: 600; }
+  .tut-check-container input { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
 
   /* App Content Area */
   .app-content { 
@@ -185,6 +189,8 @@
   .pop { animation: popScale 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
   @keyframes popScaleExtreme { 0% { transform: scale(1); } 40% { transform: scale(1.6); color: #fff; text-shadow: 0 0 30px #fef08a, 0 0 60px #f97316; } 100% { transform: scale(1); } }
   .pop-extreme { animation: popScaleExtreme 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+  
+  .hero-infinite { font-size: 2.8rem !important; letter-spacing: 2px; color: #fff !important; text-shadow: 0 0 20px #fef08a, 0 0 40px #f97316 !important; }
 
   /* Damage Fire FX */
   .shake-lethal { animation: shake 0.3s infinite ease-in-out; }
@@ -239,7 +245,7 @@
   .btn { background: rgba(255,255,255,0.08); color: #94a3b8; border: none; font-size: 1.6rem; width: 44px; height: 44px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; touch-action: manipulation; transition: 0.1s; }
   .btn:active { transform: scale(0.85); background: rgba(255,255,255,0.22); color: #fff; }
   
-  .val-wrapper { flex: 1; display: flex; justify-content: center; align-items: center; padding: 0; height: 100%; }
+  .val-wrapper { flex: 1; display: flex; justify-content: center; align-items: center; padding: 0; height: 100%; pointer-events: none; }
   .val { font-family: 'Outfit', sans-serif; font-size: 1.6rem; font-weight: 700; width: 100%; text-align: center; color: #f8fafc; font-variant-numeric: tabular-nums; display: inline-block; }
 
   /* SVG Accordions */
@@ -304,7 +310,7 @@
   const symC = `<svg class="sym-c" viewBox="0 0 100 100"><circle cx="48" cy="52" r="44" fill="#000000"/><circle cx="50" cy="48" r="44" fill="#cbc5be"/><path d="M 50 10 Q 50 48 88 48 Q 50 48 50 86 Q 50 48 12 48 Q 50 48 50 10 Z" fill="#181615"/></svg>`;
   
   // Symmetrical Geometric Infinity Loop SVG
-  const symInf = `<svg class="sym-inf" viewBox="0 0 100 50"><path d="M 30 25 C 15 10, 5 15, 5 25 C 5 35, 15 40, 30 25 C 45 10, 55 10, 70 25 C 85 40, 95 35, 95 25 C 95 15, 85 10, 70 25 C 55 40, 45 40, 30 25 Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const symInf = `<svg class="sym-inf" viewBox="0 0 100 50"><path d="M25,10 C10,10 10,40 25,40 C35,40 40,30 50,25 C60,20 65,10 75,10 C90,10 90,40 75,40 C65,40 60,30 50,25 C40,20 35,10 25,10 Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 </script>
 
 <!-- Glass Swipe Tutorial Overlay -->
@@ -315,6 +321,11 @@
     <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
   </div>
   <div class="tut-text">SWIPE TO CHANGE MODE</div>
+  
+  <label class="tut-check-container" onclick="event.stopPropagation()">
+    <input type="checkbox" id="tut-checkbox">
+    <span>Don't show again</span>
+  </label>
 </div>
 
 <!-- Top Bar Container -->
@@ -369,7 +380,7 @@
         <div class="toggle-option" id="h-off">OFF</div>
       </div>
     </div>
-    <div class="install-bubble" onclick="openMenu('install-modal'); closeMenu(null, 'mode-menu');">
+    <div class="install-bubble" id="install-btn-container" onclick="openMenu('install-modal'); closeMenu(null, 'mode-menu');">
       <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
       INSTALL ON PHONE
     </div>
@@ -409,7 +420,7 @@
       </div>
       <div class="metrics">
         <div class="metric-box">Payments <strong id="out-payments">0</strong></div>
-        <div class="metric-box" style="user-select:none; -webkit-user-select:none;" onpointerdown="showBreakdown(true)" onpointerup="showBreakdown(false)" onpointerleave="showBreakdown(false)" oncontextmenu="event.preventDefault()">
+        <div class="metric-box" style="user-select:none; -webkit-user-select:none; cursor:pointer;" onpointerdown="showBreakdown(true)" onpointerup="showBreakdown(false)" onpointerleave="showBreakdown(false)" oncontextmenu="event.preventDefault()">
           REMAINING <script>document.write(symC);</script>
           <strong id="out-leftover">0</strong>
         </div>
@@ -593,21 +604,30 @@
     }
   }
 
-  // Swipe Tutorial Logic
-  window.onload = () => {
+  // PWA Install Check (Hides button if already installed)
+  window.addEventListener('DOMContentLoaded', () => {
+    if (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || navigator.standalone) {
+      const installBtn = document.getElementById('install-btn-container');
+      if(installBtn) installBtn.style.display = 'none';
+    }
+
     if(localStorage.getItem('hideSwipeTut') !== 'true') {
       const tut = document.getElementById('swipe-tut');
       tut.style.display = 'flex';
       setTimeout(() => { tut.style.opacity = '1'; }, 100);
     }
-  };
+  });
 
   function dismissTut() {
     const tut = document.getElementById('swipe-tut');
     if(!tut || tut.style.opacity === '0') return;
+    
+    if(document.getElementById('tut-checkbox').checked) {
+      localStorage.setItem('hideSwipeTut', 'true');
+    }
+    
     tut.style.opacity = '0';
     setTimeout(() => { tut.style.display = 'none'; }, 400);
-    localStorage.setItem('hideSwipeTut', 'true');
   }
 
   document.addEventListener('pointerdown', dismissTut, {passive: true});
@@ -738,7 +758,7 @@
         </div>
         <div class="glossary-item" style="border:none; padding:0; margin:0;">
           <div class="glossary-title">Remaining ${symC}</div>
-          <div class="glossary-desc">The total liquid resources (Spawns + Floating Mana) remaining after the stack resolves. <br><br><b>Hold down</b> the number to see the exact breakdown of Spawns / Mana.</div>
+          <div class="glossary-desc">The total liquid resources (Spawns + Floating Mana) remaining after the stack resolves.<br><b>Hold down</b> the number to see the exact breakdown of Spawns / Mana.</div>
         </div>`;
     } else if (currentMode === 2) {
       dynamicHTML = `
@@ -932,7 +952,7 @@
       damageBox.className = 'metric-box';
     }
     
-    const newSpellsText = isInfCurrent ? symInf : currentSpells.toString();
+    const newSpellsText = isInfCurrent ? "INFINITE" : currentSpells.toString();
     const spellsEl = document.getElementById('out-spells').querySelector('span') || document.getElementById('out-spells');
     if (spellsEl.innerHTML !== newSpellsText) { spellsEl.innerHTML = newSpellsText; triggerPop('out-spells', isInfCurrent); }
     
